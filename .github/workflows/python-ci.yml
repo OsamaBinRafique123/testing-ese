@@ -1,0 +1,26 @@
+name: Python Single File Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository code
+      uses: actions/checkout@v4
+
+    # Sets up Python on GitHub's computer
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    # Runs your single file. If a test fails, Python drops an error 
+    # and GitHub Actions will alert you that the build failed.
+    - name: Run app tests
+      run: python main.py
